@@ -14,10 +14,15 @@ import Form from 'next/form'
 //     return false;
 // }
 
+let buckwheat_type = 'admin_armament_ab';
+
+export const metadata = {
+  title: getPageTitleTemplate(buckwheat_type)[0].name
+};
 
 export default function Class(param) {
     const { data } = param;
-    const pageTitle = getPageTitleTemplate('admin_armament_ab');
+    const pageTitle = getPageTitleTemplate(buckwheat_type);
     const paramType = getParamType();
     const checkGroup = getAdditionalGroupList();
     const info = getArmamentInfo()[0];

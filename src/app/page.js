@@ -1,9 +1,14 @@
 import { PageLoad } from "@/components/page_part/service_user/Load";
 import { NewsImage } from "./service_user/news_articles"
 
+const page_title = 'Новости сайта';
+
+export const metadata = {
+  title: page_title
+};
+
 export default function Home(param) {
-  const { data } = param;
-  const page_title = 'Новости сайта';
+  const { data } = param;  
 
   return (
     <div className="row-2">

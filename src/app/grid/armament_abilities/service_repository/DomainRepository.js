@@ -10,5 +10,5 @@ select menu.link
     
     var sql_result = db.prepare(sql).all();
 
-    return sql_result[0].link;; 
+    return sql_result[0].link;
 };

@@ -5,12 +5,19 @@ import { getPageName } from "../../../components/page_part/service_repository/Ba
 
 import { 
     getFilterList,
-    getFilterItems
+    getFilterItems,
+    getBoolFiltersGroup
 } from "./../service_repository/FilterRepository";
+
+let buckwheat_type = 'grid_add';
+
+export const metadata = {
+  title: getPageName(buckwheat_type)
+};
 
 export default async function Page({ params }) {
 
-    let page_name = getPageName('grid_add');
+    let page_name = getPageName(buckwheat_type);
     let info = getKidoGridInfo();    
     
     //------------------------------------------
@@ -20,7 +27,7 @@ export default async function Page({ params }) {
     for(let i = 0; i<paramList.length; i++){
         paramList[i]['content'] = getFilterItems(paramList[i].id, paramList[i].item_type);
     }
-
+    
     //------------------------------------------
 
     let radioList = getFilterList('kido', 'radio');
@@ -31,14 +38,21 @@ export default async function Page({ params }) {
 
     //------------------------------------------
 
-    let boolList = getFilterList('kido', 'bool');
+    let radioAllList = [];
 
-    for(let i = 0; i<boolList.length; i++){
-        boolList[i]['content'] = getFilterItems(boolList[i].id, boolList[i].item_type, '0');
+    let boolList = getBoolFiltersGroup();
+    let boolElementList = getFilterList('kido', 'bool');
+
+    if(boolElementList.length == 0){
+        radioAllList = radioList;
+    } 
+    else {
+        boolList[0]['content'] = boolElementList;
+        radioAllList = boolList.concat(radioList);
     }
 
     //------------------------------------------
     return (
-        <PageView info={info} paramList={paramList} radioList={radioList} boolList={boolList} page_name={page_name}/>
+        <PageView info={info} paramList={paramList} radioList={radioAllList} page_name={page_name}/>
     )
 }

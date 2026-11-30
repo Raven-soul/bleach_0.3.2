@@ -1,6 +1,9 @@
 
 import { PageView } from "../service_user/GridView";
-import { getPageName } from "@/components/page_part/service_repository/BaseRepository";
+import { 
+    getPageName,
+    getMenuLink
+} from "@/components/page_part/service_repository/BaseRepository";
 
 import { 
     getFilterList,
@@ -12,10 +15,13 @@ import {
     getBuckwheatFilters
 } from "./../service_repository/GridRepository";
 
+let buckwheat_type = 'kido';
+
+export const metadata = {
+  title: getPageName(buckwheat_type)
+};
 
 export default async function Page({ params }) {
-    let buckwheat_type = 'kido';
-
     let page_name = getPageName(buckwheat_type);
 
     //------------------------------------------
@@ -24,8 +30,10 @@ export default async function Page({ params }) {
 
     for(let i = 0; i<grid.length; i++){
         grid[i]['filters'] = getBuckwheatFilters(grid[i].id);
+        grid[i]['link'] = getMenuLink(buckwheat_type);
     }
 
+    console.log(grid[5]);
     //------------------------------------------
 
     let filters = getFilterList(buckwheat_type);

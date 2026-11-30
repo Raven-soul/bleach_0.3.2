@@ -15,8 +15,14 @@ import {
     getArmamentParamGridList 
 } from "./service_repository/ArmamentRepository";
 
+let buckwheat_type = 'armament_abilities';
+
+export const metadata = {
+  title: getPageTitleTemplate(buckwheat_type)[0].name
+};
+
 export default async function Page({ params }) {
-    let pageTitle = getPageTitleTemplate('armament_abilities');
+    let pageTitle = getPageTitleTemplate(buckwheat_type);
     let filterList = getArmamentFilterList();
     let filterPromptData = getArmamentTypePrompt();
     let armamentGridList = getArmamentGridList();

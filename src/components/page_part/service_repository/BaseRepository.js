@@ -12,3 +12,13 @@ export const getPageName = (synonim = 'kido') => {
      `;
     return db.prepare(sql).all()[0].name;
 };
+
+export const getMenuLink = (synonim) => {
+    const sql = `
+select menu.link       
+  from c_menu menu
+ where menu.synonim = '${synonim}'
+    `;
+    
+    return db.prepare(sql).all()[0].link;
+};

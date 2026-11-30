@@ -8,13 +8,13 @@ import { AddGridValue } from "@/components/page_part/service_server/BaseUpdate"
 
 // базовый шаблон для страниц после layout, 
 // то есть общие черты всех страниц сайта, меняется только наполнение
-export function PageView({info, paramList, radioList, boolList, page_name}){    
+export function PageView({info, paramList, radioList, page_name}){    
     return(
-        <BaseView page={AddView(info, paramList, radioList, boolList)} page_name={page_name}/>
+        <BaseView page={AddView(info, paramList, radioList)} page_name={page_name}/>
     );
 }
 
-function AddView(info, paramList, radioList, boolList){
+function AddView(info, paramList, radioList){
     return (
         <div className="col">
             <div className="main-brown-data-area">
@@ -67,27 +67,6 @@ function AddView(info, paramList, radioList, boolList){
                                         )
                                     })}
                                 </div>
-                                <div className="row-2" style={{'margin-top': '10px'}}>
-                                    {boolList.map((list)=>{
-                                        return(
-                                            <div className="col checkbox-area" key={'check_group_' + list.id}>
-                                                <div className="col-3">
-                                                    <p>{list.name}</p>
-                                                </div>
-                                                <div className="col-3" key={'check_' + list.id}>
-                                                    {list.content.map((element)=>{
-                                                        return(
-                                                            <div className="check_item" key={'check_list_' + element.id}> 
-                                                                <label htmlFor={list.item_type + '_' + element.id}>{element.name}</label>
-                                                                <input type="checkbox" id={list.item_type + '_' + element.id} name={list.item_type + '_' + element.id}/>
-                                                            </div>
-                                                        )                                                                    
-                                                    })}
-                                                </div>
-                                            </div>
-                                        )
-                                    })}
-                                </div>
                                 <div>
                                     <label htmlFor="material_data" className="col-4">Материалы: </label>
                                     <input name="material_data" id="material_data" className="col-8"/>                                            
@@ -109,7 +88,7 @@ function AddView(info, paramList, radioList, boolList){
                                     <button onClick={(()=>{
                                         let formdata = $('form#add_group').serializeArray();
                                         let postdata = {};
-
+                                    
                                         postdata['filters'] = filterBuilder(radioList, formdata) + ',' + filterBuilder(paramList, formdata);
 
                                         postdata['material_data'] = findElement('material_data', formdata);
@@ -137,7 +116,8 @@ function filterBuilder(array, formdata){
     array.map((list)=>{
         let stroke = '';
         list.content.map((element)=>{
-            let item = formdata.find(function(item) {                 
+            let item = formdata.find(function(item) {  
+                //console.log('value = ' + item.value + ', name = ' + item.name + ', filter = ' + (list.item_type + '_' + element.id));           
                 return (list.item_type == 'value')? 
                     item.value === (list.item_type + '_' + element.id) : 
                     item.name === (list.item_type + '_' + element.id); });            

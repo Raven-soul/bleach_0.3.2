@@ -71,10 +71,20 @@ select tt.id,
                 else tt.filter_type <> 'bool'
            end
        and case when '${show_discard}' = '0'
-                then not tt.value in ('discard', 'false')
+                then not tt.value in ('discard')
                 else 1 = 1
            end
  order by tt.ord
+     `;
+    return db.prepare(sql).all();
+};
+
+export const getBoolFiltersGroup = () => {
+    const sql = `
+select 'bool_list' as id,
+       'Определение' as name,       
+       'unary' as code,
+       'bool' as item_type
      `;
     return db.prepare(sql).all();
 };
