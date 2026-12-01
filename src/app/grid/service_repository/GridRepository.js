@@ -1,10 +1,19 @@
 import db from '@/lib/ControllerDB/db_connection';
 
-export const getBuckwheatList = (buckwheat_type = 'kido', order_filter = null) => {
+export const getBuckwheatList = (buckwheat_type = 'kido', order_filter = null, show_bookmark = 0) => {
+/*
+*    buckwheat_type - тип карточки, нужен для получения списка выданных на карточку параметров
+*    order_filter - указывается id фильтра. по которому будут отфильтрованы карточки, если null, то по названию
+*    show_bookmark - указывает, нужно ли отображать флажок с отсутствием условий в карточке
+* 
+*    по рузельтату получаю массив доступных карточек указанного типа с рядом параметров
+*/
+
     const sql = `
 with filter as (
-    select cast('${order_filter}' as varchar) as order_filter,
-           cast('${buckwheat_type}' as varchar) as buckwheat_type
+    select cast('${buckwheat_type}' as varchar) as buckwheat_type,
+           cast('${order_filter}' as varchar) as order_filter,           
+           cast(${show_bookmark} as integer) as show_bookmark
 )
 --
 select record.id,
@@ -19,14 +28,15 @@ select record.id,
             from json_each(( select concat('{', record.filters, '}') as filters )) t
            where t.key = ft.order_filter
            limit 1
-       ) as filter_order
+       ) as filter_order,
+       case when record.requirements isnull and ft.show_bookmark = 1 then 1 else 0 end as show_bookmark
   from filter ft
-        left join c_buckwheat_record record on record.show = 1
-       inner join c_buckwheat_type b_type on b_type.id = record.buckwheat_type 
-             and b_type.synonim = ft.buckwheat_type
+       inner join c_buckwheat_type b_type on b_type.synonim = ft.buckwheat_type
+        left join c_buckwheat_record record on record.buckwheat_type = b_type.id
+             and record.show = 1             
  order by 3, record.name
     `;
-
+     
     return db.prepare(sql).all();
 }
 
@@ -118,6 +128,7 @@ select fl.id,
      `;
      return db.prepare(sql).all();
 };
+
 
 /*
 

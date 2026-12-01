@@ -24,17 +24,23 @@ export const metadata = {
 export default async function Page({ params }) {
     let page_name = getPageName(buckwheat_type);
 
-    //------------------------------------------
+    /*
+    *   grid - данные грида, здесь собираются все карточки заклинаний, предысторий, способностей
+    *   grid.filters - это параметры карточки, нужны для фильтрации и отображении на представлении карточки
+    *   grid.link - это ссылка для открытии страницы представления катрочки
+    */
 
     let grid = getBuckwheatList(buckwheat_type);
-
+    
     for(let i = 0; i<grid.length; i++){
         grid[i]['filters'] = getBuckwheatFilters(grid[i].id);
         grid[i]['link'] = getMenuLink(buckwheat_type);
     }
 
-    console.log(grid[5]);
-    //------------------------------------------
+    /*
+    *   filters - Фильтры, они нужны для фильтрации всего грида по параметрам карточек
+    *   filters.content - это содержимое фильтров, выпадающие списки и списки выбора
+    */
 
     let filters = getFilterList(buckwheat_type);
 

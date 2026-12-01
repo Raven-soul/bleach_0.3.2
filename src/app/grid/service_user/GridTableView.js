@@ -64,25 +64,14 @@ export function GridData({grid}){
                                     </span>*/}                                    
                                 </div>
                                 <div className="col-auto components">
-                                    {element.filters.map(filter =>{
-                                        if(filter.position_id == 4) {
-                                            return(<></>);
-                                        }
-                                    })} 
+                                    {(()=>{ //position_id == 4
+                                        if(element.show_bookmark == 1){return(<><Icon name={'faBookmark'}/></>)}
+                                    })()}
                                     {element.filters.map(filter =>{
                                         if(filter.position_id == 5) {
                                             return(<>{filter.show_value}</>);
                                         }
                                     })}
-                                    {/* {(()=>{
-                                        if(element.is_requirements == true){
-                                            return(<><Icon name={'faBookmark'}/>{element.components}</>)
-                                        }
-                                        else {
-                                            return(<>{element.components}</>)
-                                        }
-                                    })()} */}
-                                    
                                 </div>
                             </div>
                             <hr className="abilities-hr-gradient"/>
