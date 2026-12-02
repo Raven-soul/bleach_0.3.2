@@ -12,7 +12,8 @@ import {
 
 import { 
     getBuckwheatList,
-    getBuckwheatFilters
+    getBuckwheatFilters,
+    getBuckwheatInfoParams
 } from "./../service_repository/GridRepository";
 
 let buckwheat_type = 'kido';
@@ -34,6 +35,7 @@ export default async function Page({ params }) {
     
     for(let i = 0; i<grid.length; i++){
         grid[i]['filters'] = getBuckwheatFilters(grid[i].id);
+        grid[i]['info'] = getBuckwheatInfoParams(grid[i].id);
         grid[i]['link'] = getMenuLink(buckwheat_type);
     }
 

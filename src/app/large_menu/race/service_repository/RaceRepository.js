@@ -4,7 +4,7 @@ import db from '@/lib/ControllerDB/db_connection';
 export const getRaceSlagList = () => {
     const sql = `
 select tr.id,
-       tr.race_short_name
+       tr.race_latin_name
   from c_ticket t
        inner join c_ticket_type tt on tt.id = t.ticket_type
             and tt.name = 'case_race'
@@ -16,7 +16,7 @@ select tr.id,
     var array_result = [];
 
     for(var i=0; i < sql_result.length; i++){
-        array_result.push(sql_result[i].race_short_name.toString());
+        array_result.push(sql_result[i].race_latin_name.toString());
     }
 
     return array_result; 
@@ -60,6 +60,7 @@ export const getRaceContent = (race_name = 'Gecon') => {
                rr.sorce_name,
                rr.race_name,
                rr.race_short_name,
+               rr.race_latin_name,
                rr.comment,
                rr.comment_author,
                rr.comment_author_rank,

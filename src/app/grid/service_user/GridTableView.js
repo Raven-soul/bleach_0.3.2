@@ -21,8 +21,6 @@ export function GridData({grid}){
                                     </div>
                                 )
                             })}
-                            
-
                             <div className="row abilities-info-block-data">
                                 <div className="col left-align-data">  
                                     {element.filters.map(filter =>{
@@ -38,38 +36,19 @@ export function GridData({grid}){
                                     })} 
                                     {element.filters.map(filter =>{
                                         if(filter.position_id == 2) {
-                                            return(<></>);
+                                            return(<span key={filter.id + '_position_2'}><Icon name={filter.logo}/></span>);
                                         }
                                     })} 
 
-                                    <span className="name">{element.name}</span>
-
-                                    {/* 
-                                    <span className="school-logo">
-                                        <Icon name={element.type_logo}/>
-                                    </span> 
-                                    <span className="kind-logo">
-                                        {(()=>{
-                                            if(element.kind_value_logo != 'null') {
-                                                return(<Icon name={element.kind_value_logo}/>)
-                                            }
-                                        })()}
-                                    </span>
-                                    <span className="summon-logo">
-                                        {(()=>{
-                                            if(element.is_summon == '1') {
-                                                return(<Icon name={'faPaw'}/>)
-                                            }
-                                        })()}
-                                    </span>*/}                                    
+                                    <span className="name">{element.name}</span>                              
                                 </div>
                                 <div className="col-auto components">
-                                    {(()=>{ //position_id == 4
-                                        if(element.show_bookmark == 1){return(<><Icon name={'faBookmark'}/></>)}
-                                    })()}
+                                    {element.info.map(info =>{ //position_id == 4
+                                        return(<span key={info.id + '_position_4'}><Icon name={info.logo}/></span>);
+                                    })}
                                     {element.filters.map(filter =>{
                                         if(filter.position_id == 5) {
-                                            return(<>{filter.show_value}</>);
+                                            return(<span key={filter.id + '_position_5'}>{filter.show_value}</span>);
                                         }
                                     })}
                                 </div>
