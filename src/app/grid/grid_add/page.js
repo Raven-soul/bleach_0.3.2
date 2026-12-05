@@ -25,7 +25,7 @@ export default async function Page({ params }) {
     let paramList = getFilterList('kido', 'value');
     
     for(let i = 0; i<paramList.length; i++){
-        paramList[i]['content'] = getFilterItems(paramList[i].id, paramList[i].item_type);
+        paramList[i]['content'] = getFilterItems(paramList[i].id, paramList[i].item_type, false);
     }
     
     //------------------------------------------
@@ -53,6 +53,11 @@ export default async function Page({ params }) {
 
     //------------------------------------------
     return (
-        <PageView info={info} paramList={paramList} radioList={radioAllList} page_name={page_name}/>
+        <PageView 
+            info={info} 
+            paramList={paramList} 
+            radioList={radioAllList} 
+            page_name={page_name}
+        />
     )
 }

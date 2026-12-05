@@ -47,13 +47,13 @@ select row_number() over (order by ft.form_order) as row_num,
 *    show_discard - показывать вариант выбора "Отменить фильтр"
 */
 
-export const getFilterItems = (filter_id = 1, filter_type = '', show_discard = '1') => {
+export const getFilterItems = (filter_id = 1, filter_type = '', show_discard = true) => {
      // заполнение фильтров значениями
     const sql = `
 with filter as (
     select cast(${filter_id} as integer) as filter_id,
            cast('${filter_type}' as varchar) as filter_type,
-           cast('${show_discard}' as varchar) as show_discard
+           cast('${(show_discard)? '1': '0'}' as varchar) as show_discard
 )
 
 select tt.id,
