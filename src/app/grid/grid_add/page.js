@@ -33,7 +33,7 @@ export default async function Page({ params }) {
     let radioList = getFilterList('kido', 'radio');
 
     for(let i = 0; i<radioList.length; i++){
-        radioList[i]['content'] = getFilterItems(radioList[i].id, radioList[i].item_type, '0');
+        radioList[i]['content'] = getFilterItems(radioList[i].id, radioList[i].item_type, false);
     }
 
     //------------------------------------------

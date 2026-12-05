@@ -9,7 +9,7 @@ import {
     getBoolFiltersGroup
 } from "./../service_repository/FilterRepository";
 
-let buckwheat_type = 'grid_add';
+let buckwheat_type = 'grid_edit';
 
 export const metadata = {
   title: getPageName(buckwheat_type)
@@ -46,7 +46,7 @@ export default async function Page({ params }) {
     let radioList = getFilterList('kido', 'radio');
 
     for(let i = 0; i<radioList.length; i++){
-        radioList[i]['content'] = getFilterItems(radioList[i].id, radioList[i].item_type, '0');
+        radioList[i]['content'] = getFilterItems(radioList[i].id, radioList[i].item_type, false);
     }
 
     //------------------------------------------
