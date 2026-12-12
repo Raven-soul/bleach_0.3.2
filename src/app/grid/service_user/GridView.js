@@ -7,7 +7,7 @@ import { GridData } from "./view_parts/GridTableViewPart";
 
 // базовый шаблон для страниц после layout, 
 // то есть общие черты всех страниц сайта, меняется только наполнение
-export function PageView({gridData}){//, filters, page_name}){
+export function PageView({gridData}){
     return(
         <BaseView page={GridView(gridData.grid, gridData.filters)} page_name={gridData.page_name}/>
     );
