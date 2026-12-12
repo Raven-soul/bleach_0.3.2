@@ -5,6 +5,10 @@ import $ from "jquery"
 import Link from 'next/link'
 import { Icon } from '@/components/page_part/service_server/fontawesome'
 
+/*
+* View для вывода элементов грида с их параметрами и изображениями в сам грид
+*/
+
 export function GridData({grid}){
     if(grid == null) return(<></>)
     else return (
@@ -13,6 +17,7 @@ export function GridData({grid}){
                 return(
                     <div className="grid-abilities-item px-1" id={element.record_type + '_' + element.id} key={element.record_type + '_key_' + element.id}>
                          <Link href={element.link + '/' + element.id} className="abilities-info-block">
+                            <div hidden className={'name'} value={element.name}></div>
                             {element.filters.map(filter =>{
                                 return(
                                     <div key={'key_' + filter.name + '_' + filter.filter_item_list} hidden

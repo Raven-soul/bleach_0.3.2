@@ -3,16 +3,16 @@
 import $ from "jquery"
 
 import { BaseView } from "@/components/page_part/service_user/BasePageView";
-import { EditFormView } from "./AdminEditPartView";
-
 /*
 *   базовый шаблон для страниц после layout, 
 *       то есть общие черты всех страниц сайта, меняется только наполнение
 */
-export function PageView({blist, paramList, radioList, page_name}){
-    console.log(page_name);
+import { EditFormView } from "./view_parts/AdminEditViewPart";
+
+
+export function PageView({postData}){
     return(
-        <BaseView page={AddView(blist, paramList, radioList)} page_name={page_name}/>
+        <BaseView page={AddView(postData.blist, postData.paramList, postData.radioList)} page_name={postData.page_name}/>
     );
 }
 
@@ -142,8 +142,7 @@ function formClear(){
     $('#buckwheat_type').val('');
 
     //checkbox
-    $("input.bool_checkbox").prop('checked', false);    
-    $("input.radio_checkbox").prop('checked', false); 
+    $("input.filter_checkbox").prop('checked', false);
 
     //select
     $("select.param_select").prop('selected', false);       

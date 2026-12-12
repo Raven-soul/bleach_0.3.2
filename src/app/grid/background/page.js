@@ -1,20 +1,18 @@
-
 import { PageView } from "../service_user/GridView";
+import { getPageName } from "@/components/page_part/service_repository/BaseRepository";
+import { GetGridData } from "./../service_server/GridController";
 
-import { 
-    getFilterList,
-    getFilterItems
-} from "./../service_repository/FilterRepository";
+let buckwheat_type = 'background';
 
-import { getPageName } from "../../../components/page_part/service_repository/BaseRepository";
+export const metadata = {
+  title: getPageName(buckwheat_type)
+};
 
 export default async function Page({ params }) {
-    let grid;
-    let filters;
 
-    let page_name = getPageName('background');
-
+    let gridData = GetGridData(buckwheat_type);
+    
     return (
-        <PageView grid={grid} filters={filters} page_name={page_name}/>
+        <PageView gridData={gridData}/>
     )
 }

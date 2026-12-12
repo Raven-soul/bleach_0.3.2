@@ -1,13 +1,13 @@
 'use client';
 
 import { BaseView } from "@/components/page_part/service_user/BasePageView";
-import { EditFormView } from "./AdminEditPartView";
+import { EditFormView } from "./view_parts/AdminEditViewPart";
 
 // базовый шаблон для страниц после layout, 
 // то есть общие черты всех страниц сайта, меняется только наполнение
-export function PageView({info, paramList, radioList, page_name}){
+export function PageView({postData}){
     return(
-        <BaseView page={AddView(info, paramList, radioList)} page_name={page_name}/>
+        <BaseView page={AddView(postData.info, postData.paramList, postData.radioList)} page_name={postData.page_name}/>
     );
 }
 

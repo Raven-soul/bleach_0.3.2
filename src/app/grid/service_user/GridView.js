@@ -2,14 +2,14 @@
 
 import { BaseView } from "@/components/page_part/service_user/BasePageView";
 
-import { FiltersData } from "./GridFiltersView";
-import { GridData } from "./GridTableView";
+import { FiltersData } from "./view_parts/GridFiltersViewPart";
+import { GridData } from "./view_parts/GridTableViewPart";
 
 // базовый шаблон для страниц после layout, 
 // то есть общие черты всех страниц сайта, меняется только наполнение
-export function PageView({grid, filters, page_name}){
+export function PageView({gridData}){//, filters, page_name}){
     return(
-        <BaseView page={GridView(grid, filters)} page_name={page_name}/>
+        <BaseView page={GridView(gridData.grid, gridData.filters)} page_name={gridData.page_name}/>
     );
 }
 

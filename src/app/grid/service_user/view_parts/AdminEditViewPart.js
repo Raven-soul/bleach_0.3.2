@@ -48,6 +48,7 @@ export function EditFormView({info, paramList, radioList, edit_type}){
                                                 type="checkbox" 
                                                 id={list.item_type + '_' + element.id} 
                                                 name={list.item_type + '_' + element.id}
+                                                className={'filter_checkbox'}
                                             />
                                         </div>
                                     )                                                                    
