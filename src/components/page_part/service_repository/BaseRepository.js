@@ -5,7 +5,7 @@ export const getPageName = (synonim = 'kido') => {
     const sql = `
         select coalesce(
                     menu.page_title,
-                    concat_ws(' ', menu.name, 'Bleach D&D 5e')
+                    menu.name
                ) as name
           from c_menu menu
          where menu.synonim = '${synonim}'
